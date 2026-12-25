@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maryoma – My Special Birthday Gift 🎀</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tone.js for gentle sound effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'baby-pink': '#FFE4EC',
+                        'soft-pink': '#FFD1DF',
+                        'rose-pink': '#F48FB1',
+                        'deep-pink': '#D81B60',
+                        'gold-light': '#F6E2B3',
+                        'gold-main': '#D4AF37',
+                        'cream': '#FFF9FB',
+                    },
+                    fontFamily: {
+                        'arabic': ['Tajawal', 'Cairo', 'sans-serif'],
+                        'display': ['Cairo', 'sans-serif'],
+                        'script': ['Great Vibes', 'cursive'],
+                        'serif-en': ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            scroll-behavior: auto;
+        }
+
+        body {
+            background: linear-gradient(135deg, #FFF5F8 0%, #FFE4EC 50%, #FFD6E5 100%);
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            overflow-x: hidden;
+            color: #4A2C36;
+        }
+
+        /* Floating Hearts Background */
+        .floating-hearts-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-particle {
+            position: absolute;
+            bottom: -40px;
+            opacity: 0;
+            animation: floatUp linear infinite;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.8) rotate(0deg);
+                opacity: 0;
+            }
+            15% { opacity: 0.65; }
+            85% { opacity: 0.65; }
+            100% {
+                transform: translateY(-110vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Gentle Shake Animation for Wrong Password */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .shake-anim {
+            animation: shake 0.45s ease-in-out;
+        }
+
+        /* Step Sections - Strictly aligned to top with zero extra top gap */
+        .step-section {
+            display: none;
+            width: 100%;
+            margin-top: 0;
+            padding-top: 1rem;
+            padding-bottom: 2.5rem;
+        }
+        .step-section.active-step {
+            display: block;
+            animation: fadeSlideIn 0.4s ease forwards;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 3D Flip Cards for the 10 Reasons */
+        .flip-card {
+            perspective: 1000px;
+            height: 175px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.9rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Butterfly gentle flutter */
+        @keyframes flutter {
+            0%, 100% { transform: translateY(0px) rotate(-4deg); }
+            50% { transform: translateY(-8px) rotate(4deg); }
+        }
+        .flutter-anim {
+            animation: flutter 3.5s ease-in-out infinite;
+        }
+
+        /* Gold Shimmer Text */
+        .gold-text {
+            background: linear-gradient(90deg, #B8860B, #D4AF37, #F6E2B3, #D4AF37, #B8860B);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite;
+        }
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FFE4EC; }
+        ::-webkit-scrollbar-thumb { background: #F48FB1; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D81B60; }
+    </style>
+</head>
+<body class="relative selection:bg-pink-300 selection:text-pink-900">
+
+    <!-- Floating Hearts Container -->
+    <div id="floatingHearts" class="floating-hearts-container"></div>
+
+    <!-- Floating Music & SFX Bar -->
+    <div class="fixed bottom-4 left-4 z-50 flex items-center gap-2 bg-white/90 backdrop-blur-md px-3 py-2 rounded-full shadow-lg border border-pink-200">
+        <button id="musicToggleBtn" onclick="toggleMusic()" class="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-pink-700 hover:text-pink-900 transition px-2 py-1 rounded-full hover:bg-pink-50" title="تشغيل / إيقاف الموسيقى">
+            <span id="musicIcon" class="text-base">🎵</span>
+            <span id="musicText" class="hidden sm:inline">تشغيل الموسيقى</span>
+        </button>
+        <div class="h-4 w-px bg-pink-200"></div>
+        <button id="sfxToggleBtn" onclick="toggleSfx()" class="flex items-center gap-1 text-xs sm:text-sm font-semibold text-pink-700 hover:text-pink-900 transition px-2 py-1 rounded-full hover:bg-pink-50" title="مؤثرات الفتح">
+            <span id="sfxIcon" class="text-base">🔔</span>
+        </button>
+    </div>
+
+    <!-- Optional Custom Audio (Replace src with your MP3 file if needed) -->
+    <audio id="customBgMusic" loop src=""></audio>
+
+    <!-- ========================================== -->
+    <!-- 1. شاشة الدخول (Password Gate)              -->
+    <!-- ========================================== -->
+    <div id="passwordScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-[#FFF0F5] via-[#FFE4EC] to-[#FFD1DF] transition-all duration-700">
+        <div class="relative z-10 w-full max-w-md bg-white/90 backdrop-blur-xl rounded-3xl p-8 sm:p-10 shadow-2xl border-2 border-white text-center">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-pink-50 border-2 border-pink-200 shadow-inner mb-5 flutter-anim">
+                <span class="text-4xl">🎀</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-bold text-deep-pink mb-3 leading-relaxed">
+                في هدية صغيرة مستنياكي يا مريمتي ❤️
+            </h1>
+            <p class="text-pink-700/80 text-base sm:text-lg mb-6 font-medium">
+                مستعدة تفتحي مفاجأتك؟
+            </p>
+
+            <form id="passwordForm" onsubmit="checkPassword(event)" class="space-y-4">
+                <input 
+                    type="password" 
+                    id="passwordInput" 
+                    placeholder="اكتبي كلمة السر هنا..."
+                    autocomplete="off"
+                    class="w-full px-5 py-3.5 text-center text-lg rounded-2xl border-2 border-pink-200 focus:border-deep-pink focus:outline-none focus:ring-4 focus:ring-pink-100 bg-white text-pink-900 placeholder-pink-300 transition shadow-sm"
+                >
+                <button 
+                    type="submit" 
+                    class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-pink-400 via-pink-500 to-rose-400 text-white font-bold text-lg shadow-lg shadow-pink-300/60 hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer"
+                >
+                    افتحي الهدية 🎁
+                </button>
+            </form>
+
+            <p id="passwordError" class="mt-4 text-sm sm:text-base font-semibold text-deep-pink opacity-0 transition-opacity duration-300">
+                قربي تاني يا مريومة، انتي تقدري ❤️
+            </p>
+
+            <div class="mt-6 pt-4 border-t border-pink-100">
+                <p class="text-xs text-pink-400 font-serif-en tracking-wide">
+                    Maryoma – My Special Birthday Gift
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MAIN WEBSITE CONTENT                       -->
+    <!-- ========================================== -->
+    <main id="mainContent" class="hidden opacity-0 transition-opacity duration-700 relative z-10 pb-20">
+        
+        <!-- Header -->
+        <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-pink-100 shadow-sm">
+            <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+                <span class="font-script text-2xl sm:text-3xl text-deep-pink tracking-wide">
+                    Maryoma <span class="text-lg">🎀</span>
+                </span>
+                <span id="stepIndicator" class="text-xs sm:text-sm font-bold bg-pink-100 text-deep-pink px-3 py-1.5 rounded-full">
+                    البداية ✨
+                </span>
+            </div>
+        </header>
+
+        <!-- Step Container (directly below header, zero wasted vertical space) -->
+        <div class="max-w-5xl mx-auto px-4 pt-4">
+
+            <!-- ========================================== -->
+            <!-- STEP 0: الصفحة الرئيسية والعداد الزمني      -->
+            <!-- ========================================== -->
+            <section id="step-0" class="step-section active-step text-center">
+                <div class="max-w-3xl mx-auto bg-white/85 backdrop-blur-md rounded-[2.2rem] p-6 sm:p-10 shadow-xl border-2 border-white">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 border border-gold-light text-amber-700 text-xs sm:text-sm font-bold mb-4 shadow-sm">
+                        <span>✨</span>
+                        <span>عيد ميلاد سعيد يا أغلى الناس</span>
+                        <span>✨</span>
+                    </div>
+
+                    <h1 class="font-serif-en text-3xl sm:text-5xl font-bold text-deep-pink mb-2 leading-tight">
+                        Happy Birthday,
+                        <span class="font-script text-5xl sm:text-7xl font-normal gold-text block mt-1">Maryoma 🎂</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-2xl font-bold text-pink-800 mt-3 mb-2">
+                        كل سنة وانتي أجمل حكاية في حياتي يا مريمتي ❤️
+                    </p>
+
+                    <p class="text-sm sm:text-base font-semibold text-pink-600/90 mb-5">
+                        مع بعض منذ بداية أجمل صدفة كلام بينا في حياتي 💕
+                    </p>
+
+                    <!-- Love Counter (Start: 23/4/2026) -->
+                    <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-lg mx-auto mb-7">
+                        <div class="bg-pink-50 rounded-2xl p-3 border border-pink-200 shadow-sm">
+                            <span id="daysCount" class="block text-2xl sm:text-3xl font-extrabold text-deep-pink">0</span>
+                            <span class="text-xs font-bold text-pink-600">يوم</span>
+                        </div>
+                        <div class="bg-pink-50 rounded-2xl p-3 border border-pink-200 shadow-sm">
+                            <span id="hoursCount" class="block text-2xl sm:text-3xl font-extrabold text-deep-pink">0</span>
+                            <span class="text-xs font-bold text-pink-600">ساعة</span>
+                        </div>
+                        <div class="bg-pink-50 rounded-2xl p-3 border border-pink-200 shadow-sm">
+                            <span id="minutesCount" class="block text-2xl sm:text-3xl font-extrabold text-deep-pink">0</span>
+                            <span class="text-xs font-bold text-pink-600">دقيقة</span>
+                        </div>
+                        <div class="bg-pink-50 rounded-2xl p-3 border border-pink-200 shadow-sm">
+                            <span id="secondsCount" class="block text-2xl sm:text-3xl font-extrabold text-deep-pink">0</span>
+                            <span class="text-xs font-bold text-pink-600">ثانية</span>
+                        </div>
+                    </div>
+
+                    <button onclick="goToStep(1)" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-pink-400 via-deep-pink to-pink-500 text-white font-bold text-lg sm:text-xl shadow-xl shadow-pink-300/60 hover:scale-105 active:scale-95 transition cursor-pointer">
+                        <span>افتحي مفاجآتك يا مريومة 🎁</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- STEP 1: صندوق الرسالة (My Letter to You)    -->
+            <!-- ========================================== -->
+            <section id="step-1" class="step-section">
+                <div class="max-w-3xl mx-auto">
+                    <div class="text-center mb-4">
+                        <span class="text-xs sm:text-sm font-bold text-gold-main tracking-widest uppercase font-serif-en">My Letter to You</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-deep-pink mt-1">
+                            صندوق الرسالة 💌
+                        </h2>
+                    </div>
+
+                    <!-- Gift Box Trigger (Hidden instantly when clicked so letter appears right at the top) -->
+                    <div id="letterGiftTrigger" onclick="openLetterBox()" class="cursor-pointer max-w-xs mx-auto text-center group select-none bg-white/80 rounded-3xl p-8 shadow-xl border-2 border-white">
+                        <div class="relative inline-block transition-transform duration-300 group-hover:scale-105">
+                            <svg class="w-40 h-16 mx-auto relative z-20 -mb-2 drop-shadow-md" viewBox="0 0 160 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M80 25C65 0 40 5 50 22C58 32 75 25 80 25Z" fill="#D4AF37"/>
+                                <path d="M80 25C95 0 120 5 110 22C102 32 85 25 80 25Z" fill="#F6E2B3" stroke="#D4AF37" stroke-width="1.5"/>
+                                <rect x="10" y="25" width="140" height="35" rx="8" fill="#F48FB1"/>
+                                <rect x="70" y="25" width="20" height="35" fill="#D4AF37"/>
+                            </svg>
+                            <svg class="w-36 h-32 mx-auto relative z-10 drop-shadow-xl" viewBox="0 0 144 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="8" y="0" width="128" height="120" rx="12" fill="#EC407A"/>
+                                <rect x="62" y="0" width="20" height="120" fill="#D4AF37"/>
+                                <rect x="8" y="50" width="128" height="18" fill="#D4AF37" fill-opacity="0.9"/>
+                            </svg>
+                        </div>
+                        <p class="mt-4 text-sm font-bold text-deep-pink bg-pink-50 inline-block px-4 py-1.5 rounded-full shadow-sm animate-bounce">
+                            اضغطي هنا عشان الرسالة تظهرلك فورًا 🎀
+                        </p>
+                    </div>
+
+                    <!-- Letter Content (Hidden until box is clicked) -->
+                    <div id="letterContentBox" class="hidden">
+                        <div class="bg-[#FFFDFB] rounded-3xl p-6 sm:p-9 shadow-2xl border-2 border-gold-light/70 relative overflow-hidden">
+                            <div class="space-y-4 text-base sm:text-lg leading-loose text-[#4A2C36] font-medium text-right">
+                                <p class="font-bold text-deep-pink text-lg sm:text-2xl">
+                                    عيد ميلادك ده أول عيد ميلاد ليكي يعدي وإحنا مع بعض، وأنا معايا أفضل وأحن حبيبة في الدنيا كلها. ❤️
+                                </p>
+                                <p>
+                                    أنا عندي كلام كتير أقولهولك، وعايز أقولك إنك انتي أحلى حاجة حصلت في حياتي، وأجمل صدفة قابلتني. أول مرة اتكلمنا فيها، والسنة والشهر واليوم، وكل كلمة كانت بيني وبينك، كل التفاصيل دي هفضل فاكرها ومش هنساها أبدًا.
+                                </p>
+                                <p>
+                                    كل سنة وانتي غير كل الناس، كل سنة وانتي ترجمة لكل حاجة حلوة بتحصل في حياتي، وكل سنة وانتي حاجة بعجز عن وصف جمالها ومكانتها عندي.
+                                </p>
+                                <p>
+                                    كل سنة وإحنا سند وضهر لبعض، ونفضل دايمًا جنب بعض في كل الظروف.
+                                </p>
+                                <p>
+                                    ومتزعليش مني لو ساعات بقولك تعملي كذا أو متعمليش كذا، والله كل ده من خوفي عليكي واهتمامي بيكي، لأنك غالية عندي أوي يا نور عيني.
+                                </p>
+                                <p>
+                                    انتي أجمل وأحسن واحدة في الدنيا، ومن وسط بنات كتير، أنا اخترتك انتي، ومش عايز غيرك.
+                                </p>
+                                <p>
+                                    وحابب أقولك إن دي أجمل سنة عدت عليا بوجودك، وإن شاء الله كل السنين الجاية نعيشها مع بعض.
+                                </p>
+                                <p>
+                                    أنا مش ندمان ولا هندم إني اخترتك شريكة حياتي، وربنا يخليكي ليا وميحرمنيش منك يا قلبي.
+                                </p>
+                                <p class="font-bold text-deep-pink text-lg sm:text-xl pt-2 text-center bg-pink-50/80 rounded-2xl p-4 border border-pink-100">
+                                    كل سنة وانتي طيبة يا مريمتي، وكل سنة وانتي معايا، وسنة سعيدة علينا يا رب، والعمر كله مع بعض. ❤️♥️🫂😘🥳🎉🎂
+                                </p>
+                            </div>
+
+                            <div class="text-center mt-7">
+                                <button onclick="goToStep(2)" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-pink-400 via-deep-pink to-pink-500 text-white font-bold text-lg shadow-lg hover:scale-105 transition cursor-pointer">
+                                    <span>التالي ⬅️ 10 أسباب بحبك عشانها 💖</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- STEP 2: 10 أسباب بحبك عشانها                -->
+            <!-- ========================================== -->
+            <section id="step-2" class="step-section">
+                <div class="text-center mb-5">
+                    <span class="text-xs sm:text-sm font-bold text-gold-main tracking-widest uppercase font-serif-en">10 Reasons Why I Love You</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-deep-pink mt-1">
+                        10 أسباب بحبك عشانها 💖
+                    </h2>
+                    <p class="text-pink-700/80 mt-1 text-sm sm:text-base">
+                        اضغطي على كل بطاقة يا مريمتي عشان تكتشفي السبب اللي جواها ✨
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-3 sm:gap-4" id="reasonsGrid"></div>
+
+                <div class="text-center mt-8">
+                    <button onclick="goToStep(3)" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-pink-400 via-deep-pink to-pink-500 text-white font-bold text-lg shadow-lg hover:scale-105 transition cursor-pointer">
+                        <span>التالي ⬅️ المفاجأة الأخيرة 🎁</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- STEP 3: المفاجأة الأخيرة (One Last Surprise) -->
+            <!-- ========================================== -->
+            <section id="step-3" class="step-section text-center">
+                <div class="max-w-3xl mx-auto">
+                    <div class="mb-4">
+                        <span class="text-xs sm:text-sm font-bold text-gold-main tracking-widest uppercase font-serif-en">One Last Surprise</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-deep-pink mt-1">
+                            المفاجأة الأخيرة 🎁
+                        </h2>
+                    </div>
+
+                    <!-- Final Gift Box Trigger (Hidden instantly when clicked) -->
+                    <div id="finalGiftTrigger" onclick="openFinalSurprise()" class="cursor-pointer max-w-sm mx-auto group select-none bg-white/80 rounded-3xl p-8 shadow-xl border-2 border-white">
+                        <div class="relative inline-block transition-transform duration-300 group-hover:scale-105">
+                            <svg class="w-48 h-20 mx-auto relative z-20 -mb-2 drop-shadow-lg" viewBox="0 0 180 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M90 30C70 0 40 5 55 28C65 40 85 30 90 30Z" fill="#D4AF37"/>
+                                <path d="M90 30C110 0 140 5 125 28C115 40 95 30 90 30Z" fill="#F6E2B3" stroke="#D4AF37" stroke-width="2"/>
+                                <rect x="10" y="30" width="160" height="40" rx="10" fill="#D81B60"/>
+                                <rect x="78" y="30" width="24" height="40" fill="#D4AF37"/>
+                            </svg>
+                            <svg class="w-44 h-36 mx-auto relative z-10 drop-shadow-2xl" viewBox="0 0 160 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="8" y="0" width="144" height="122" rx="14" fill="#F48FB1"/>
+                                <rect x="68" y="0" width="24" height="122" fill="#D4AF37"/>
+                                <rect x="8" y="52" width="144" height="20" fill="#D4AF37"/>
+                            </svg>
+                        </div>
+                        <p class="mt-5 text-base font-bold text-deep-pink bg-pink-50 inline-block px-5 py-2 rounded-full shadow-md animate-bounce">
+                            افتحي آخر مفاجأة يا مريومة 💝
+                        </p>
+                    </div>
+
+                    <!-- Final Surprise Message (Hidden until box is clicked) -->
+                    <div id="finalSurpriseBox" class="hidden">
+                        <div class="bg-gradient-to-br from-white via-[#FFF5F8] to-[#FFE4EC] rounded-[2.2rem] p-6 sm:p-10 shadow-2xl border-2 border-gold-main/40">
+                            <div class="text-5xl mb-4 flutter-anim">💝🌹✨</div>
+                            <p class="text-xl sm:text-2xl md:text-3xl font-bold text-deep-pink leading-relaxed mb-5">
+                                مريمتي، مهما كتبت ومهما قلت، هيفضل جوايا كلام وحب ليكي أكبر من أي وصف. وجودك في حياتي أحلى هدية، وكل سنة وانتي أجمل حاجة فيها. بحبك يا مريومة ❤️
+                            </p>
+                            <div class="h-px w-24 bg-gold-main/50 mx-auto my-5"></div>
+                            <p class="font-script text-3xl sm:text-5xl gold-text py-2">
+                                To My Favorite Person, Forever and Always.
+                            </p>
+
+                            <div class="text-center mt-8">
+                                <button onclick="goToStep(4)" class="relative inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-rose-500 via-deep-pink to-pink-600 text-white font-extrabold text-lg sm:text-xl shadow-2xl shadow-pink-400/60 hover:scale-105 active:scale-95 transition cursor-pointer animate-bounce border-2 border-white">
+                                    <span>⚠️</span>
+                                    <span>حاجة مهمة جدًا.. في حاجة مهمة عايز أقولك عليها 💌</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- STEP 4: الرسالة الأخيرة المهمة والتفاعلية    -->
+            <!-- ========================================== -->
+            <section id="step-4" class="step-section text-center">
+                <div class="max-w-3xl mx-auto bg-gradient-to-b from-white via-[#FFF5F8] to-pink-50 rounded-[2.2rem] p-6 sm:p-10 shadow-2xl border-4 border-deep-pink/60 relative overflow-hidden">
+                    <p class="text-lg sm:text-xl md:text-2xl font-bold text-[#4A2C36] leading-loose text-right sm:text-center bg-white/95 p-6 sm:p-8 rounded-3xl border-2 border-pink-300 shadow-inner">
+                        أنا على فكرة زعلان منك أوي. مريومتي، لما بطلب منك تعملي حاجة أو أقولك تسمعي كلامي في حاجة، بيكون ده من خوفي عليكي وغيرتي عليكي. بس بجد بيزعلني لما أحس إن كلامي ورأيي مش فارقين معاكي، وإن خوفي وقلقي مش واخدين منهم أي اعتبار. أنا مش طالب منك توافقي على كل حاجة، بس كنت أتمنى تحسي بزعلي وتراعي إحساسي، زي ما أنا بحاول أراعي مشاعرك. ومهما حصل بينا، هتفضلي أغلى واحدة عندي. كل سنة وانتي حبيبتي ❤️
+                    </p>
+
+                    <div id="finalAckArea" class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <button onclick="acknowledgeFinalNote()" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-deep-pink text-white font-bold text-lg shadow-lg hover:scale-105 active:scale-95 transition cursor-pointer">
+                            <span>فهمتك ووصلتني يا قلبي ❤️</span>
+                        </button>
+                        <button onclick="goToStep(0)" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-pink-100 text-deep-pink font-bold text-sm hover:bg-pink-200 transition cursor-pointer">
+                            <span>🔁 ارجعي من الأول</span>
+                        </button>
+                    </div>
+
+                    <p id="ackSuccessMsg" class="hidden mt-5 text-deep-pink font-extrabold text-lg sm:text-xl bg-pink-100/90 py-3 px-5 rounded-2xl border border-pink-300">
+                        ربنا يخليكي ليا يا مريومة وميحرمنيش منك أبدًا ❤️🫂
+                    </p>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center py-6 px-4 mt-4 border-t border-pink-200/60 bg-white/40 backdrop-blur-sm">
+            <p class="text-pink-800 font-semibold text-sm">
+                صُنع بكل حب مخصوص لـ مريم (مريمتي / مريومة) ❤️
+            </p>
+            <p class="text-xs text-pink-500 mt-1 font-serif-en">
+                Maryoma – My Special Birthday Gift 🎀
+            </p>
+        </footer>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT LOGIC                           -->
+    <!-- ========================================== -->
+    <script>
+        /* 1. Floating Hearts */
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            if (!container) return;
+            const symbols = ['❤️', '💖', '💕', '🌸', '💗', '🦋', '✨'];
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'heart-particle';
+                heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 16 + 14) + 'px';
+                heart.style.animationDuration = (Math.random() * 8 + 9) + 's';
+                heart.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        function burstHearts(count = 22) {
+            const container = document.getElementById('floatingHearts');
+            if (!container) return;
+            const symbols = ['❤️', '💖', '💕', '🌹', '✨', '🎀'];
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'heart-particle';
+                heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                heart.style.left = (Math.random() * 90 + 5) + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 18) + 'px';
+                heart.style.animationDuration = (Math.random() * 3 + 3.5) + 's';
+                heart.style.animationDelay = (Math.random() * 0.3) + 's';
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 7000);
+            }
+        }
+
+        /* 2. Sound Effects & Music */
+        let sfxEnabled = true;
+        let isMusicPlaying = false;
+
+        function toggleSfx() {
+            sfxEnabled = !sfxEnabled;
+            const icon = document.getElementById('sfxIcon');
+            if (icon) icon.textContent = sfxEnabled ? '🔔' : '🔕';
+        }
+
+        function playGiftSound() {
+            if (!sfxEnabled || typeof Tone === 'undefined') return;
+            try {
+                if (Tone.context.state !== 'running') Tone.start();
+                const synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.volume.value = -12;
+                synth.triggerAttackRelease(['C5', 'E5', 'G5'], '8n');
+            } catch (e) {}
+        }
+
+        function toggleMusic() {
+            const audio = document.getElementById('customBgMusic');
+            const icon = document.getElementById('musicIcon');
+            const text = document.getElementById('musicText');
+            if (!audio) return;
+
+            if (!audio.getAttribute('src')) {
+                isMusicPlaying = !isMusicPlaying;
+                if (icon) icon.textContent = isMusicPlaying ? '🎶' : '🎵';
+                if (text) text.textContent = isMusicPlaying ? 'إيقاف الموسيقى' : 'تشغيل الموسيقى';
+                if (isMusicPlaying) playGiftSound();
+                return;
+            }
+
+            if (audio.paused) {
+                audio.play().then(() => {
+                    isMusicPlaying = true;
+                    if (icon) icon.textContent = '🎶';
+                    if (text) text.textContent = 'إيقاف الموسيقى';
+                }).catch(() => {});
+            } else {
+                audio.pause();
+                isMusicPlaying = false;
+                if (icon) icon.textContent = '🎵';
+                if (text) text.textContent = 'تشغيل الموسيقى';
+            }
+        }
+
+        /* 3. Love Counter (Start: 23/4/2026) */
+        const relationshipStartDate = new Date('2026-04-23T00:00:00');
+        function updateLoveCounter() {
+            const now = new Date();
+            const diff = Math.max(0, now - relationshipStartDate);
+            document.getElementById('daysCount').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById('hoursCount').textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            document.getElementById('minutesCount').textContent = Math.floor((diff / (1000 * 60)) % 60);
+            document.getElementById('secondsCount').textContent = Math.floor((diff / 1000) % 60);
+        }
+
+        /* 4. Step Navigation */
+        const stepLabels = ['البداية ✨', 'صندوق الرسالة 💌', '10 أسباب بحبك 💖', 'المفاجأة الأخيرة 🎁', 'رسالة مهمة ❤️'];
+        function goToStep(index) {
+            playGiftSound();
+            document.querySelectorAll('.step-section').forEach((sec, i) => {
+                if (i === index) {
+                    sec.classList.add('active-step');
+                } else {
+                    sec.classList.remove('active-step');
+                }
+            });
+            const indicator = document.getElementById('stepIndicator');
+            if (indicator) indicator.textContent = stepLabels[index] || '';
+            window.scrollTo(0, 0);
+        }
+
+        /* 5. Password Check */
+        function checkPassword(e) {
+            e.preventDefault();
+            const input = document.getElementById('passwordInput');
+            const errorMsg = document.getElementById('passwordError');
+            const passwordScreen = document.getElementById('passwordScreen');
+            const mainContent = document.getElementById('mainContent');
+
+            if (input.value.trim().toLowerCase() === 'love') {
+                playGiftSound();
+                burstHearts(30);
+                passwordScreen.style.opacity = '0';
+                setTimeout(() => {
+                    passwordScreen.classList.add('hidden');
+                    mainContent.classList.remove('hidden');
+                    requestAnimationFrame(() => {
+                        mainContent.style.opacity = '1';
+                    });
+                }, 500);
+            } else {
+                errorMsg.classList.remove('opacity-0');
+                input.classList.add('shake-anim', 'border-deep-pink');
+                setTimeout(() => input.classList.remove('shake-anim'), 500);
+            }
+        }
+
+        /* 6. Open Letter Box */
+        function openLetterBox() {
+            document.getElementById('letterGiftTrigger').classList.add('hidden');
+            document.getElementById('letterContentBox').classList.remove('hidden');
+            playGiftSound();
+            burstHearts(22);
+            window.scrollTo(0, 0);
+        }
+
+        /* 7. Build 10 Reasons Cards */
+        const loveReasons = [
+            "ضحكتك الحلوة اللي بتنور أي يوم 💕",
+            "قلبك الطيب وحنيتك اللي مفيش زيها ❤️",
+            "إنك بتفهميني من غير ما أتكلم 🫂",
+            "اهتمامك بالتفاصيل الصغيرة 🎀",
+            "وقوفك جنبي وسندك ليا دايمًا ✨",
+            "جمالك ورقتك اللي بتخطف قلبي 🌸",
+            "صوتك اللي بيريح بالي فورًا 🎵",
+            "إنك بتخلي كل حاجة عادية تبقى مميزة 🦋",
+            "اختياري ليكي وسط بنات الدنيا كلها 💍",
+            "عشان انتي مريمتي.. وبس كفاية ❤️"
+        ];
+
+        function buildReasonsCards() {
+            const grid = document.getElementById('reasonsGrid');
+            loveReasons.forEach((reason, index) => {
+                const card = document.createElement('div');
+                card.className = 'flip-card';
+                card.onclick = function() {
+                    this.classList.toggle('flipped');
+                    playGiftSound();
+                };
+                card.innerHTML = `
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-white to-pink-100 border-2 border-pink-200 shadow-md">
+                            <span class="text-3xl mb-2">💝</span>
+                            <span class="font-bold text-deep-pink text-lg">سبب #${index + 1}</span>
+                            <span class="text-[11px] text-pink-400 mt-1">اضغطي للفتح</span>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-pink-500 to-rose-400 text-white shadow-lg border-2 border-gold-light/60">
+                            <p class="font-bold text-sm sm:text-base leading-relaxed">${reason}</p>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        /* 8. Open Final Surprise */
+        function openFinalSurprise() {
+            document.getElementById('finalGiftTrigger').classList.add('hidden');
+            document.getElementById('finalSurpriseBox').classList.remove('hidden');
+            playGiftSound();
+            burstHearts(45);
+            window.scrollTo(0, 0);
+        }
+
+        /* 9. Acknowledge Final Important Note */
+        function acknowledgeFinalNote() {
+            playGiftSound();
+            burstHearts(50);
+            const msg = document.getElementById('ackSuccessMsg');
+            if (msg) msg.classList.remove('hidden');
+        }
+
+        /* Initialize */
+        window.onload = function() {
+            createFloatingHearts();
+            buildReasonsCards();
+            updateLoveCounter();
+            setInterval(updateLoveCounter, 1000);
+        };
+    </script>
+</body>
+</html>
